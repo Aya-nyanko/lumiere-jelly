@@ -204,108 +204,6 @@ img {
 
 
 /* =========================
-   Header
-========================= */
-
-.site-header {
-    position: absolute;
-
-    top: 0;
-    left: 0;
-
-    width: 100%;
-
-    z-index: 100;
-
-    padding: 30px 5%;
-}
-
-.header-inner {
-    display: flex;
-
-    align-items: center;
-    justify-content: space-between;
-
-    max-width: 1400px;
-
-    margin: 0 auto;
-}
-
-.logo {
-    display: flex;
-    flex-direction: column;
-}
-
-.logo-main {
-    font-family:
-        "Cormorant Garamond",
-        serif;
-
-    font-size: 30px;
-
-    letter-spacing: .08em;
-
-    color: white;
-
-    text-shadow:
-        0 2px 15px rgba(0, 0, 0, .15);
-}
-
-.logo-sub {
-    font-size: 9px;
-
-    letter-spacing: .25em;
-
-    color: white;
-
-    opacity: .85;
-}
-
-.global-nav {
-    display: flex;
-
-    gap: 28px;
-}
-
-.global-nav a {
-    position: relative;
-
-    color: white;
-
-    font-family:
-        "Cormorant Garamond",
-        serif;
-
-    font-size: 14px;
-
-    letter-spacing: .12em;
-
-    transition: .4s ease;
-}
-
-.global-nav a::after {
-    content: "";
-
-    position: absolute;
-
-    left: 0;
-    bottom: -8px;
-
-    width: 0;
-    height: 1px;
-
-    background: #e3bd7c;
-
-    transition: .4s ease;
-}
-
-.global-nav a:hover::after,
-.global-nav a.current::after {
-    width: 100%;
-}
-
-
-/* =========================
    Hero
 ========================= */
 
@@ -991,87 +889,6 @@ img {
 
 
 /* =========================
-   Footer
-========================= */
-
-.site-footer {
-    padding:
-        80px
-        5%
-        40px;
-
-    text-align: center;
-
-    background:
-        rgba(255,255,255,.65);
-
-    border-top:
-        1px solid
-        rgba(190,210,220,.35);
-}
-
-.footer-logo {
-    font-family:
-        "Cormorant Garamond",
-        serif;
-
-    font-size: 35px;
-
-    color: #657c93;
-
-    letter-spacing: .08em;
-}
-
-.site-footer > p {
-    margin-top: 5px;
-
-    font-size: 10px;
-
-    letter-spacing: .25em;
-
-    color: #9aabb8;
-}
-
-.footer-nav {
-    display: flex;
-
-    justify-content: center;
-
-    flex-wrap: wrap;
-
-    gap: 25px;
-
-    margin: 35px 0;
-}
-
-.footer-nav a {
-    font-family:
-        "Cormorant Garamond",
-        serif;
-
-    font-size: 13px;
-
-    letter-spacing: .12em;
-
-    color: #738799;
-
-    transition: .3s ease;
-}
-
-.footer-nav a:hover {
-    color: #b18c59;
-}
-
-.site-footer small {
-    color: #a4afb7;
-
-    font-size: 10px;
-
-    letter-spacing: .1em;
-}
-
-
-/* =========================
    Scroll Reveal
 ========================= */
 
@@ -1101,14 +918,6 @@ img {
 
 @media (max-width: 900px) {
 
-    .global-nav {
-        gap: 15px;
-    }
-
-    .global-nav a {
-        font-size: 11px;
-    }
-
     .fruit-grid {
         gap: 35px 20px;
     }
@@ -1121,22 +930,6 @@ img {
 
 
 @media (max-width: 700px) {
-
-    .site-header {
-        padding: 20px 5%;
-    }
-
-    .header-inner {
-        align-items: flex-start;
-    }
-
-    .logo-main {
-        font-size: 24px;
-    }
-
-    .global-nav {
-        display: none;
-    }
 
     .farm-hero {
         height: 80vh;

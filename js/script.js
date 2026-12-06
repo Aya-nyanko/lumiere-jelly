@@ -97,43 +97,30 @@ function revealElements() {
 
 }
 
-window.addEventListener(
-    "scroll",
-    revealElements
-);
+const homeHero = document.querySelector(".home-page .hero");
+const reducedHeroMotion = matchMedia("(prefers-reduced-motion: reduce)");
+let lastHeroTint = 0;
 
-revealElements();
+function updateHeroTint() {
+    if (!homeHero) return;
 
+    const progress = Math.min(1, Math.max(0, window.scrollY) / 110);
+    const tint = reducedHeroMotion.matches ? 0 : progress * .25;
 
-/* =========================
-   Header Effect
-========================= */
-
-const header =
-    document.querySelector("header");
+    if (tint !== lastHeroTint) {
+        homeHero.style.setProperty("--hero-scroll-tint", tint);
+        lastHeroTint = tint;
+    }
+}
 
 window.addEventListener("scroll", () => {
+    revealElements();
+    updateHeroTint();
+}, { passive: true });
 
-    if (window.scrollY > 100) {
-
-        header.style.background =
-            "rgba(8,19,33,0.9)";
-
-    } else {
-
-        header.style.background =
-            "rgba(8,19,33,0.65)";
-
-    }
-
-});
-
-
-/* =========================
-   Hero Parallax
-========================= */
-
-
+if (homeHero) reducedHeroMotion.addEventListener("change", updateHeroTint);
+revealElements();
+updateHeroTint();
 
 
 /* =========================
@@ -144,22 +131,6 @@ const cards =
     document.querySelectorAll(".card");
 
 cards.forEach((card) => {
-const hero =
-    document.querySelector(".hero");
-
-if(hero){
-
-    window.addEventListener("scroll", () => {
-
-        const offset =
-            window.pageYOffset;
-
-        hero.style.backgroundPositionY =
-            offset * 0.2 + "px";
-
-    });
-
-}
     card.addEventListener(
         "mouseenter",
         () => {
@@ -187,42 +158,102 @@ if(hero){
    Crystal Particles
 ========================= */
 
+const particles = document.getElementById("particles");
+const drift = particles?.querySelector(".particle-drift");
 
-/* ①キラキラ粒子エフェクトを追加する */
-const particles =
-    document.getElementById("particles");
+if (particles) {
+    const stars = document.createDocumentFragment();
 
-if(particles){
-
-    for(let i = 0; i < 50; i++){
-
-        const sparkle =
-            document.createElement("span");
-
-        sparkle.classList.add("sparkle");
-
-        sparkle.style.left =
-            Math.random() * 100 + "%";
-
-        sparkle.style.animationDelay =
-            Math.random() * 12 + "s";
-
-        sparkle.style.animationDuration =
-            (8 + Math.random() * 8) + "s";
-
-        particles.appendChild(sparkle);
-
+    for (let index = 0; index < 50; index++) {
+        const sparkle = document.createElement("span");
+        sparkle.className = "sparkle";
+        sparkle.style.left = Math.random() * 100 + "%";
+        sparkle.style.animationDelay = Math.random() * 12 + "s";
+        sparkle.style.animationDuration = 8 + Math.random() * 8 + "s";
+        stars.appendChild(sparkle);
     }
 
+    (drift || particles).appendChild(stars);
+}
+
+/* =========================
+   HOME lighting
+========================= */
+
+const homeContent = document.querySelector(".home-content");
+
+if (homeContent && drift) {
+    const light = homeContent.querySelector(".home-cursor-light");
+    const mouseEffects = matchMedia(
+        "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)"
+    );
+    let pointerFrame = 0;
+    let mouseX = 0;
+    let mouseY = 0;
+    let lightOnContent = false;
+
+    function updateLighting() {
+        pointerFrame = 0;
+        const bounds = lightOnContent ? homeContent.getBoundingClientRect() : null;
+        const driftX = (mouseX / window.innerWidth - .5) * 44;
+        const driftY = (mouseY / window.innerHeight - .5) * 30;
+        drift.style.transform = `translate3d(${driftX}px, ${driftY}px, 0)`;
+
+        if (bounds) {
+            light.style.setProperty("--light-x", `${mouseX - bounds.left}px`);
+            light.style.setProperty("--light-y", `${mouseY - bounds.top}px`);
+        }
+
+        light.classList.toggle("is-lit", lightOnContent);
+    }
+
+    function followPointer(event) {
+        if (event.pointerType !== "mouse" || document.hidden) return;
+        mouseX = event.clientX;
+        mouseY = event.clientY;
+        lightOnContent = homeContent.contains(event.target);
+        if (!pointerFrame) pointerFrame = requestAnimationFrame(updateLighting);
+    }
+
+    function resetLighting() {
+        if (pointerFrame) cancelAnimationFrame(pointerFrame);
+        pointerFrame = 0;
+        drift.style.removeProperty("transform");
+        light.classList.remove("is-lit");
+    }
+
+    function syncLighting() {
+        if (mouseEffects.matches && !document.hidden) {
+            document.addEventListener("pointermove", followPointer, { passive: true });
+        } else {
+            document.removeEventListener("pointermove", followPointer);
+            resetLighting();
+        }
+
+        document.body.classList.toggle("home-effects-paused", document.hidden);
+    }
+
+    mouseEffects.addEventListener("change", syncLighting);
+    document.addEventListener("visibilitychange", syncLighting);
+    document.documentElement.addEventListener("pointerleave", resetLighting);
+    window.addEventListener("blur", resetLighting);
+    syncLighting();
+
+    const observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+            entry.target.classList.toggle("home-effects-in-view", entry.isIntersecting);
+        }
+    });
+
+    for (const section of homeContent.querySelectorAll("section.reveal")) {
+        observer.observe(section);
+    }
 }
 
 window.addEventListener("load", () => {
 
     const title =
         document.getElementById("hero-title");
-
-    const text =
-        document.getElementById("hero-text");
 
     setTimeout(() => {
 
@@ -236,19 +267,6 @@ window.addEventListener("load", () => {
             "translateY(0)";
 
     }, 1000);
-
-    setTimeout(() => {
-
-        text.style.transition =
-            "2s";
-
-        text.style.opacity =
-            "1";
-
-        text.style.transform =
-            "translateY(0)";
-
-    }, 2500);
 
 });
 window.addEventListener("load",()=>{

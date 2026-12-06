@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" class="theme-farm">
 
 <head>
     <meta charset="UTF-8">
@@ -17,6 +17,8 @@
         rel="stylesheet">
 
     <link rel="stylesheet" href="css/farm.css">
+    <link rel="stylesheet" href="css/common.css">
+    <script src="js/common.js" defer></script>
 </head>
 
 
@@ -47,35 +49,24 @@
 ========================= -->
 
     <header class="site-header">
-
-        <div class="header-inner">
-
-            <a href="index.html" class="logo">
-                <span class="logo-main">Lumière Jelly</span>
-                <span class="logo-sub">Crystal Cake Studio</span>
-            </a>
-
-
-            <nav class="global-nav">
-
+        <div class="site-header__inner">
+            <a class="site-header__brand" href="index.html">Lumière Jelly</a>
+            <button class="site-header__toggle" type="button" aria-label="メニューを開く"
+                aria-expanded="false" aria-controls="site-navigation">
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+            </button>
+            <nav class="site-header__nav" id="site-navigation" aria-label="メインメニュー">
                 <a href="index.html">HOME</a>
-
-                <a href="about.html">ABOUT</a>
-
                 <a href="menu.html">MENU</a>
-
                 <a href="lesson.html">LESSON</a>
-
-                <a href="farm.html" class="current">FARM</a>
-
+                <a href="about.html">ABOUT</a>
+                <a href="farm.html" aria-current="page">FARM</a>
                 <a href="news.html">NEWS</a>
-
                 <a href="contact.html">CONTACT</a>
-
             </nav>
-
         </div>
-
     </header>
 
 
@@ -436,31 +427,18 @@
 ========================= -->
 
     <footer class="site-footer">
-
-        <div class="footer-logo">
-            Lumière Jelly
-        </div>
-
-        <p>
-            Crystal Cake Studio
-        </p>
-
-        <div class="footer-nav">
-
+        <p class="site-footer__brand">Lumière Jelly</p>
+        <p class="site-footer__tagline">宝石のような輝きを、<br>スイーツという芸術に。</p>
+        <nav class="site-footer__nav" aria-label="フッターメニュー">
             <a href="index.html">HOME</a>
-            <a href="about.html">ABOUT</a>
             <a href="menu.html">MENU</a>
             <a href="lesson.html">LESSON</a>
-            <a href="farm.html">FARM</a>
+            <a href="about.html">ABOUT</a>
+            <a href="farm.html" aria-current="page">FARM</a>
             <a href="news.html">NEWS</a>
             <a href="contact.html">CONTACT</a>
-
-        </div>
-
-        <small>
-            © Lumière Jelly by Crystal Cake Studio
-        </small>
-
+        </nav>
+        <small class="site-footer__copyright">© 2026 Lumière Jelly Crystal Cake Studio</small>
     </footer>
 
 

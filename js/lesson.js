@@ -222,56 +222,6 @@ revealElements();
 
 
 /* =========================
-   Header Effect
-========================= */
-
-const header =
-    document.querySelector("header");
-
-window.addEventListener("scroll", () => {
-
-    if (!header) return;
-
-    if (window.scrollY > 80) {
-
-        header.style.background =
-            "rgba(8,19,33,.92)";
-
-        header.style.backdropFilter =
-            "blur(18px)";
-
-    } else {
-
-        header.style.background =
-            "rgba(8,19,33,.65)";
-
-        header.style.backdropFilter =
-            "blur(12px)";
-
-    }
-
-});
-
-
-/* =========================
-   Hero Parallax
-========================= */
-
-const heroImage =
-    document.querySelector(".lesson-hero img");
-
-window.addEventListener("scroll", () => {
-
-    if (!heroImage) return;
-
-    const offset =
-        window.pageYOffset;
-
-    heroImage.style.transform =
-        `translateY(${offset * 0.18}px) scale(1.08)`;
-
-});
-/* =========================
    Glass Card Hover
 ========================= */
 

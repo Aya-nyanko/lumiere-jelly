@@ -30,6 +30,7 @@ body{
     color:#fff;
 
     overflow-x:hidden;
+    overflow-x:clip;
 
     line-height:1.8;
 
@@ -178,94 +179,42 @@ Particles
 }
 
 /* ===========================
-Header
-=========================== */
-
-header{
-
-    position:fixed;
-
-    top:0;
-
-    left:0;
-
-    width:100%;
-
-    z-index:1000;
-
-    background:
-
-    rgba(8,19,33,.65);
-
-    backdrop-filter:blur(15px);
-
-}
-
-header .container{
-
-    display:flex;
-
-    justify-content:space-between;
-
-    align-items:center;
-
-    padding:18px 0;
-
-}
-
-#logo-img{
-
-    width:160px;
-
-}
-
-nav ul{
-
-    display:flex;
-
-    list-style:none;
-
-    gap:28px;
-
-}
-
-nav a{
-
-    color:#fff;
-
-    text-decoration:none;
-
-    letter-spacing:2px;
-
-    transition:.3s;
-
-}
-
-nav a:hover{
-
-    color:#d4af37;
-
-}
-
-/* ===========================
 Hero
 =========================== */
 
 .lesson-hero{
+    --hero-height: 100vh;
+    --hero-art-inset: 120px;
+    height: var(--hero-height);
+    position: relative;
+    overflow: clip;
+}
 
-    height:100vh;
+.lesson-hero-media {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0);
+    pointer-events: none;
+}
 
-    position:relative;
+.lesson-hero-pin {
+    position: relative;
+    height: 0;
+}
 
-    overflow:hidden;
-
+@media (prefers-reduced-motion: no-preference) {
+    .lesson-hero-pin {
+        position: sticky;
+        top: 0;
+    }
 }
 
 .lesson-hero img{
 
+    position:absolute;
+    inset:var(--hero-art-inset) 0 auto;
     width:100%;
-
-    height:100%;
+    height:calc(var(--hero-height) - 2 * var(--hero-art-inset));
 
     object-fit:cover;
 
@@ -279,7 +228,8 @@ Hero
 
     position:absolute;
 
-    inset:0;
+    inset:0 0 auto;
+    height:var(--hero-height);
 
     background:
 
@@ -665,77 +615,6 @@ Contact
 
 }
 /* ===========================
-Footer
-=========================== */
-
-footer{
-
-    padding:80px 20px;
-
-    text-align:center;
-
-    border-top:
-    1px solid rgba(255,255,255,.1);
-
-    background:#06101b;
-
-}
-
-.footer-logo{
-
-    width:100px;
-
-    margin-bottom:20px;
-
-}
-
-footer h3{
-
-    color:#d4af37;
-
-    font-size:2rem;
-
-    letter-spacing:3px;
-
-    margin-bottom:10px;
-
-}
-
-.footer-nav{
-
-    margin:35px 0;
-
-}
-
-.footer-nav a{
-
-    color:#fff;
-
-    text-decoration:none;
-
-    margin:0 18px;
-
-    letter-spacing:2px;
-
-    transition:.3s;
-
-}
-
-.footer-nav a:hover{
-
-    color:#d4af37;
-
-}
-
-.copyright{
-
-    color:#999;
-
-    font-size:.9rem;
-
-}
-
-/* ===========================
 Reveal Animation
 =========================== */
 
@@ -914,6 +793,10 @@ Responsive
 
 @media(max-width:768px){
 
+    .lesson-hero {
+        --hero-art-inset: 80px;
+    }
+
     section{
 
         padding:80px 0;
@@ -988,45 +871,9 @@ Responsive
 
     }
 
-    nav ul{
-
-        gap:12px;
-
-        font-size:.8rem;
-
-        flex-wrap:wrap;
-
-        justify-content:center;
-
-    }
-
-    .footer-nav{
-
-        display:flex;
-
-        flex-wrap:wrap;
-
-        justify-content:center;
-
-        gap:12px;
-
-    }
-
-    .footer-nav a{
-
-        margin:0;
-
-    }
-
 }
 
 @media(max-width:480px){
-
-    #logo-img{
-
-        width:120px;
-
-    }
 
     .btn{
 

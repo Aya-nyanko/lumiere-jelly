@@ -21,6 +21,8 @@
 
     <link rel="stylesheet" href="css/lesson.css">
 
+    <link rel="stylesheet" href="css/common.css">
+    <script src="js/common.js" defer></script>
 </head>
 
 <body>
@@ -47,53 +49,37 @@
 
     <!-- Header -->
 
-    <header>
-
-        <div class="container">
-
-            <div class="logo">
-
-                <a href="index.html">
-
-                    <img id="logo-img" src="img/logo1.webp" alt="logo">
-
-                </a>
-
-            </div>
-
-            <nav>
-
-                <ul>
-
-                    <li><a href="index.html">HOME</a></li>
-
-                    <li><a href="menu.html">MENU</a></li>
-
-                    <li><a href="lesson.html">LESSON</a></li>
-
-                    <li><a href="about.html">ABOUT</a></li>
-
-                    <li><a href="farm.html">FARM</a></li>
-
-                    <li><a href="news.html">NEWS</a></li>
-
-                    <li><a href="contact.html">CONTACT</a></li>
-
-                </ul>
-
+    <header class="site-header">
+        <div class="site-header__inner">
+            <a class="site-header__brand" href="index.html">Lumière Jelly</a>
+            <button class="site-header__toggle" type="button" aria-label="メニューを開く"
+                aria-expanded="false" aria-controls="site-navigation">
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+            </button>
+            <nav class="site-header__nav" id="site-navigation" aria-label="メインメニュー">
+                <a href="index.html">HOME</a>
+                <a href="menu.html">MENU</a>
+                <a href="lesson.html" aria-current="page">LESSON</a>
+                <a href="about.html">ABOUT</a>
+                <a href="farm.html">FARM</a>
+                <a href="news.html">NEWS</a>
+                <a href="contact.html">CONTACT</a>
             </nav>
-
         </div>
-
     </header>
 
     <!-- Hero -->
 
     <section class="lesson-hero">
 
-        <img src="img/lesson-hero.jpg" alt="Lesson">
-
-        <div class="hero-overlay"></div>
+        <div class="lesson-hero-media">
+            <div class="lesson-hero-pin">
+                <img src="img/lesson-hero.jpg" alt="Lesson">
+                <div class="hero-overlay"></div>
+            </div>
+        </div>
 
         <div class="hero-content">
 
@@ -508,7 +494,8 @@
 
             </p>
 
-            <a href="#" class="btn">
+            <a href="https://www.instagram.com/" class="btn" target="_blank" rel="noopener noreferrer"
+                aria-label="FOLLOW US — Instagram公式トップページへのデモリンク（新しいタブ）">
 
                 FOLLOW US
 
@@ -553,50 +540,19 @@
 
     <!-- Footer -->
 
-    <footer>
-
-        <div class="container">
-
-            <img src="img/logo2.webp" alt="logo" class="footer-logo">
-
-            <h3>
-
-                Lumière Jelly
-
-            </h3>
-
-            <p>
-
-                Crystal Cake Studio
-
-            </p>
-
-            <nav class="footer-nav">
-
-                <a href="index.html">HOME</a>
-
-                <a href="menu.html">MENU</a>
-
-                <a href="lesson.html">LESSON</a>
-
-                <a href="about.html">ABOUT</a>
-
-                <a href="farm.html">FARM</a>
-
-                <a href="news.html">NEWS</a>
-
-                <a href="contact.html">CONTACT</a>
-
-            </nav>
-
-            <p class="copyright">
-
-                © 2026 Lumière Jelly Crystal Cake Studio
-
-            </p>
-
-        </div>
-
+    <footer class="site-footer">
+        <p class="site-footer__brand">Lumière Jelly</p>
+        <p class="site-footer__tagline">宝石のような輝きを、<br>スイーツという芸術に。</p>
+        <nav class="site-footer__nav" aria-label="フッターメニュー">
+            <a href="index.html">HOME</a>
+            <a href="menu.html">MENU</a>
+            <a href="lesson.html" aria-current="page">LESSON</a>
+            <a href="about.html">ABOUT</a>
+            <a href="farm.html">FARM</a>
+            <a href="news.html">NEWS</a>
+            <a href="contact.html">CONTACT</a>
+        </nav>
+        <small class="site-footer__copyright">© 2026 Lumière Jelly Crystal Cake Studio</small>
     </footer>
 
     <script src="js/lesson.js"></script>

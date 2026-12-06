@@ -199,8 +199,7 @@ if (hero) {
             const offset =
                 window.pageYOffset;
 
-            hero.style.backgroundPositionY =
-                offset * 0.2 + "px";
+            hero.style.setProperty("--hero-shift", offset * 0.2 + "px");
 
         }
     );

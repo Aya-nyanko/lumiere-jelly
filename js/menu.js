@@ -321,6 +321,7 @@ const makeYours =
 
 
 let selectedProduct = null;
+let productTrigger = null;
 
 
 
@@ -328,10 +329,10 @@ let selectedProduct = null;
    OPEN PRODUCT
 ========================= */
 
-function openProduct(id){
+function openProduct(button){
 
     const product =
-        products[id];
+        products[button.dataset.product];
 
 
     if (!product) return;
@@ -381,77 +382,25 @@ function openProduct(id){
         product.price;
 
 
-    modal.classList.add(
-        "show"
-    );
-
-
-    document.body.style.overflow =
-        "hidden";
-
+    productTrigger = button;
+    modal.showModal();
+    modal.querySelector(".modal-content").scrollTop = 0;
 }
 
+document.querySelectorAll(".detail-button").forEach(button => {
+    const name = button.closest("article, .selection-card")?.querySelector("h3")?.textContent.trim();
+    if (name) button.setAttribute("aria-label", `VIEW DETAIL · ${name}`);
+    button.addEventListener("click", () => openProduct(button));
+});
 
-
-/* =========================
-   CLOSE PRODUCT
-========================= */
-
-function closeProduct(){
-
-    modal.classList.remove(
-        "show"
-    );
-
-
-    document.body.style.overflow =
-        "";
-
-}
-
-
-
-/* =========================
-   DETAIL BUTTON
-========================= */
-
-document
-    .querySelectorAll(
-        ".detail-button"
-    )
-    .forEach(button => {
-
-        button.addEventListener(
-            "click",
-            () => {
-
-                const id =
-                    button.dataset.product;
-
-                openProduct(id);
-
-            }
-        );
-
-    });
-
-
-
-modalClose.addEventListener(
-    "click",
-    closeProduct
-);
-
-
-
-document
-    .querySelector(
-        ".modal-overlay"
-    )
-    .addEventListener(
-        "click",
-        closeProduct
-    );
+modalClose.addEventListener("click", () => modal.close());
+modal.addEventListener("click", event => {
+    if (event.target === modal) modal.close();
+});
+modal.addEventListener("close", () => {
+    productTrigger?.focus({ preventScroll: true });
+    productTrigger = null;
+});
 
 
 
@@ -482,7 +431,7 @@ makeYours.addEventListener(
             selectedProduct.title;
 
 
-        closeProduct();
+        modal.close();
 
 
         document
@@ -826,33 +775,11 @@ showProductCards();
 
 
 
-/* =========================
-   HERO PARALLAX
-========================= */
-
-const hero =
-    document.querySelector(
-        ".product-hero"
-    );
-
-
-if (hero){
-
-    window.addEventListener(
-        "scroll",
-        () => {
-
-            const offset =
-                window.pageYOffset;
-
-
-            hero.style.backgroundPositionY =
-                offset * 0.2 + "px";
-
-        }
-    );
-
-}
+/* The gift CTA uses the same filter as the product list. */
+document.querySelector('.gift-cta a[href="#collection"]')?.addEventListener("click", event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    document.querySelector('.filter-button[data-filter="gift"]')?.click();
+});
 
 
 

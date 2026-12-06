@@ -29,75 +29,6 @@ body {
 
 
 /* =========================
-   HEADER
-========================= */
-
-header {
-    position: fixed;
-
-    top: 0;
-    left: 0;
-
-    width: 100%;
-
-    padding: 25px 8%;
-
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    background: rgba(3, 10, 20, .75);
-
-    backdrop-filter: blur(15px);
-
-    z-index: 999;
-}
-
-.logo a {
-    text-decoration: none;
-
-    color: #d4af37;
-
-    font-size: 1.3rem;
-
-    letter-spacing: 3px;
-}
-
-nav a {
-    position: relative;
-
-    text-decoration: none;
-
-    color: white;
-
-    margin-left: 30px;
-
-    letter-spacing: 2px;
-
-    transition: .4s;
-}
-
-nav a:hover,
-nav a.active {
-    color: #d4af37;
-}
-
-nav a.active::after {
-    content: "";
-
-    position: absolute;
-
-    left: 0;
-    bottom: -8px;
-
-    width: 100%;
-    height: 1px;
-
-    background: #d4af37;
-}
-
-
-/* =========================
    PARTICLES
 ========================= */
 
@@ -964,71 +895,10 @@ textarea:focus {
 
 
 /* =========================
-   FOOTER
-========================= */
-
-footer{
-
-    text-align:center;
-
-    padding:60px 40px;
-
-    border-top:
-    1px solid rgba(255,255,255,.1);
-
-    background:#030a14;
-
-    color:#aaa;
-
-    position:relative;
-
-    z-index:1;
-}
-
-footer h3{
-
-    color:#d4af37;
-
-    font-size:2rem;
-
-    letter-spacing:3px;
-
-    margin-bottom:20px;
-}
-
-.footer-nav{
-
-    margin:30px 0;
-}
-
-.footer-nav a{
-
-    text-decoration:none;
-
-    color:white;
-
-    margin:0 15px;
-
-    letter-spacing:2px;
-
-    transition:.4s;
-}
-
-.footer-nav a:hover{
-
-    color:#d4af37;
-}
-
-
-/* =========================
    RESPONSIVE
 ========================= */
 
 @media(max-width: 900px) {
-
-    nav {
-        display: none;
-    }
 
     .hero-content h1 {
         font-size: 2.5rem;
@@ -1059,10 +929,6 @@ footer h3{
 
 
 @media(max-width: 600px) {
-
-    header {
-        padding: 20px 6%;
-    }
 
     .contact-hero {
         height: 60vh;

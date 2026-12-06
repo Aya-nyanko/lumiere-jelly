@@ -100,66 +100,6 @@ body{
 
 
 /* =====================
-   HEADER
-===================== */
-
-header{
-
-    position:fixed;
-
-    top:0;
-    left:0;
-
-    width:100%;
-
-    padding:25px 8%;
-
-    display:flex;
-
-    justify-content:space-between;
-
-    align-items:center;
-
-    background:
-    rgba(3,10,20,.75);
-
-    backdrop-filter:blur(15px);
-
-    z-index:999;
-}
-
-.logo a{
-
-    text-decoration:none;
-
-    color:#d4af37;
-
-    font-size:1.3rem;
-
-    letter-spacing:3px;
-}
-
-nav a{
-
-    text-decoration:none;
-
-    color:white;
-
-    margin-left:30px;
-
-    letter-spacing:2px;
-
-    transition:.4s;
-}
-
-nav a:hover{
-
-    color:#d4af37;
-}
-
-
-
-/* =====================
    HERO
 ===================== */
 
@@ -167,18 +107,12 @@ nav a:hover{
 
     height:70vh;
 
-    background:
+    --hero-overlay: linear-gradient(rgba(5,17,31,.29), rgba(5,17,31,.53) 52%, rgba(5,17,31,.34));
 
-    linear-gradient(
-        rgba(0,0,0,.45),
-        rgba(0,0,0,.45)
-    ),
-
-    url("../img/news.jpg");
-
-    background-size:cover;
-
-    background-position:center;
+    background: var(--hero-overlay), url("../img/news-hero.webp");
+    background-size: cover;
+    background-position: center calc(-10vh + var(--hero-shift, 0px));
+    background-repeat: no-repeat;
 
     background-attachment:fixed;
 
@@ -733,64 +667,6 @@ h2{
 
 
 /* =====================
-   FOOTER
-===================== */
-
-footer{
-
-    text-align:center;
-
-    padding:60px 40px;
-
-    border-top:
-    1px solid rgba(255,255,255,.1);
-
-    background:#030a14;
-
-    color:#aaa;
-
-    position:relative;
-
-    z-index:1;
-}
-
-footer h3{
-
-    color:#d4af37;
-
-    font-size:2rem;
-
-    letter-spacing:3px;
-
-    margin-bottom:20px;
-}
-
-.footer-nav{
-
-    margin:30px 0;
-}
-
-.footer-nav a{
-
-    text-decoration:none;
-
-    color:white;
-
-    margin:0 15px;
-
-    letter-spacing:2px;
-
-    transition:.4s;
-}
-
-.footer-nav a:hover{
-
-    color:#d4af37;
-}
-
-
-
-/* =====================
    RESPONSIVE
 ===================== */
 
@@ -805,11 +681,6 @@ footer h3{
     .news-hero h1{
 
         font-size:2.8rem;
-    }
-
-    nav{
-
-        display:none;
     }
 
     h2{
@@ -836,6 +707,11 @@ footer h3{
     .news-hero{
 
         height:60vh;
+        --hero-overlay: linear-gradient(rgba(5,17,31,.18), rgba(5,17,31,.20) 36%, #05111f 97%);
+        background-color: #05111f;
+        /* Keep the full 1672:941 image width on narrow screens. */
+        background-size: 100% 56.28vw, 100% auto;
+        background-position: center calc(var(--site-header-height) + var(--hero-shift, 0px));
 
         background-attachment:scroll;
     }
@@ -873,27 +749,6 @@ footer h3{
         8px 16px;
 
         font-size:.85rem;
-    }
-
-    .footer-nav{
-
-        display:flex;
-
-        flex-wrap:wrap;
-
-        justify-content:center;
-
-        gap:10px;
-    }
-
-    .footer-nav a{
-
-        margin:0;
-    }
-
-    .footer-nav a{
-
-        margin:0;
     }
 
 }

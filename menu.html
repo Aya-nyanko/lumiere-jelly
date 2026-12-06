@@ -14,6 +14,9 @@
 
     <link rel="stylesheet" href="css/menu.css">
 
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="css/common.css">
+    <script src="js/common.js" defer></script>
 </head>
 
 
@@ -32,49 +35,25 @@
      HEADER
 ========================= -->
 
-    <header>
-
-        <div class="logo">
-
-            <a href="index.html">
-                Lumière Jelly
-            </a>
-
+    <header class="site-header">
+        <div class="site-header__inner">
+            <a class="site-header__brand" href="index.html">Lumière Jelly</a>
+            <button class="site-header__toggle" type="button" aria-label="メニューを開く"
+                aria-expanded="false" aria-controls="site-navigation">
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+            </button>
+            <nav class="site-header__nav" id="site-navigation" aria-label="メインメニュー">
+                <a href="index.html">HOME</a>
+                <a href="menu.html" aria-current="page">MENU</a>
+                <a href="lesson.html">LESSON</a>
+                <a href="about.html">ABOUT</a>
+                <a href="farm.html">FARM</a>
+                <a href="news.html">NEWS</a>
+                <a href="contact.html">CONTACT</a>
+            </nav>
         </div>
-
-
-        <nav>
-
-            <a href="index.html">
-                HOME
-            </a>
-
-            <a href="menu.html" class="active">
-                MENU
-            </a>
-
-            <a href="lesson.html">
-                LESSON
-            </a>
-
-            <a href="about.html">
-                ABOUT
-            </a>
-
-            <a href="farm.html">
-                FARM
-            </a>
-
-            <a href="news.html">
-                NEWS
-            </a>
-
-            <a href="contact.html">
-                CONTACT
-            </a>
-
-        </nav>
-
     </header>
 
 
@@ -85,7 +64,9 @@
 
     <section class="product-hero">
 
-        <div class="hero-overlay"></div>
+        <div class="product-hero-media" aria-hidden="true">
+            <div class="product-hero-pin"></div>
+        </div>
 
 
         <div class="hero-content">
@@ -317,7 +298,7 @@
                         華やかなクリスタル。
                     </p>
 
-                    <button class="detail-button" data-product="1">
+                    <button class="detail-button" type="button" aria-haspopup="dialog" data-product="1">
 
                         VIEW DETAIL
 
@@ -352,7 +333,7 @@
                         華やかな一品。
                     </p>
 
-                    <button class="detail-button" data-product="4">
+                    <button class="detail-button" type="button" aria-haspopup="dialog" data-product="4">
 
                         VIEW DETAIL
 
@@ -387,7 +368,7 @@
                         特別なクリスタル。
                     </p>
 
-                    <button class="detail-button" data-product="10">
+                    <button class="detail-button" type="button" aria-haspopup="dialog" data-product="10">
 
                         VIEW DETAIL
 
@@ -497,7 +478,7 @@
                             ¥5,500
                         </span>
 
-                        <button class="detail-button" data-product="1">
+                        <button class="detail-button" type="button" aria-haspopup="dialog" data-product="1">
 
                             VIEW DETAIL
 
@@ -546,7 +527,7 @@
                             ¥5,500
                         </span>
 
-                        <button class="detail-button" data-product="2">
+                        <button class="detail-button" type="button" aria-haspopup="dialog" data-product="2">
 
                             VIEW DETAIL
 
@@ -595,7 +576,7 @@
                             ¥5,500
                         </span>
 
-                        <button class="detail-button" data-product="3">
+                        <button class="detail-button" type="button" aria-haspopup="dialog" data-product="3">
 
                             VIEW DETAIL
 
@@ -644,7 +625,7 @@
                             ¥3,800
                         </span>
 
-                        <button class="detail-button" data-product="4">
+                        <button class="detail-button" type="button" aria-haspopup="dialog" data-product="4">
 
                             VIEW DETAIL
 
@@ -693,7 +674,7 @@
                             ¥3,800
                         </span>
 
-                        <button class="detail-button" data-product="5">
+                        <button class="detail-button" type="button" aria-haspopup="dialog" data-product="5">
 
                             VIEW DETAIL
 
@@ -742,7 +723,7 @@
                             ¥3,800
                         </span>
 
-                        <button class="detail-button" data-product="6">
+                        <button class="detail-button" type="button" aria-haspopup="dialog" data-product="6">
 
                             VIEW DETAIL
 
@@ -791,7 +772,7 @@
                             ¥8,800
                         </span>
 
-                        <button class="detail-button" data-product="7">
+                        <button class="detail-button" type="button" aria-haspopup="dialog" data-product="7">
 
                             VIEW DETAIL
 
@@ -840,7 +821,7 @@
                             ¥9,800
                         </span>
 
-                        <button class="detail-button" data-product="8">
+                        <button class="detail-button" type="button" aria-haspopup="dialog" data-product="8">
 
                             VIEW DETAIL
 
@@ -889,7 +870,7 @@
                             ¥12,000
                         </span>
 
-                        <button class="detail-button" data-product="9">
+                        <button class="detail-button" type="button" aria-haspopup="dialog" data-product="9">
 
                             VIEW DETAIL
 
@@ -938,7 +919,7 @@
                             ¥7,500
                         </span>
 
-                        <button class="detail-button" data-product="10">
+                        <button class="detail-button" type="button" aria-haspopup="dialog" data-product="10">
 
                             VIEW DETAIL
 
@@ -987,7 +968,7 @@
                             ¥8,500
                         </span>
 
-                        <button class="detail-button" data-product="11">
+                        <button class="detail-button" type="button" aria-haspopup="dialog" data-product="11">
 
                             VIEW DETAIL
 
@@ -1036,7 +1017,7 @@
                             ¥10,000
                         </span>
 
-                        <button class="detail-button" data-product="12">
+                        <button class="detail-button" type="button" aria-haspopup="dialog" data-product="12">
 
                             VIEW DETAIL
 
@@ -1085,7 +1066,7 @@
                             ¥6,500
                         </span>
 
-                        <button class="detail-button" data-product="13">
+                        <button class="detail-button" type="button" aria-haspopup="dialog" data-product="13">
 
                             VIEW DETAIL
 
@@ -1134,7 +1115,7 @@
                             ¥6,500
                         </span>
 
-                        <button class="detail-button" data-product="14">
+                        <button class="detail-button" type="button" aria-haspopup="dialog" data-product="14">
 
                             VIEW DETAIL
 
@@ -1183,7 +1164,7 @@
                             ¥7,000
                         </span>
 
-                        <button class="detail-button" data-product="15">
+                        <button class="detail-button" type="button" aria-haspopup="dialog" data-product="15">
 
                             VIEW DETAIL
 
@@ -1226,7 +1207,7 @@
                 一粒の宝石に込めて。
             </p>
 
-            <a href="gift.html" class="cta-button">
+            <a href="#collection" class="cta-button">
 
                 EXPLORE GIFT
 
@@ -1319,24 +1300,15 @@
      PRODUCT MODAL
 ========================= -->
 
-    <div class="product-modal" id="productModal">
+    <dialog class="product-modal" id="productModal" aria-labelledby="modalTitle">
 
-        <div class="modal-overlay"></div>
 
+        <button class="modal-close" id="modalClose" type="button" aria-label="商品詳細を閉じる" autofocus>×</button>
 
         <div class="modal-content">
-
-
-            <button class="modal-close" id="modalClose">
-
-                ×
-
-            </button>
-
-
             <div class="modal-image glass-image">
 
-                <img id="modalImage" src="" alt="">
+                <img id="modalImage" alt="">
 
             </div>
 
@@ -1422,7 +1394,7 @@
 
         </div>
 
-    </div>
+    </dialog>
 
 
 
@@ -1430,34 +1402,19 @@
      FOOTER
 ========================= -->
 
-    <footer>
-
-        <h3>
-            Lumière Jelly
-        </h3>
-
-        <p>
-            宝石のような輝きを、スイーツという芸術に。
-        </p>
-
-
-        <div class="footer-nav">
-
+    <footer class="site-footer">
+        <p class="site-footer__brand">Lumière Jelly</p>
+        <p class="site-footer__tagline">宝石のような輝きを、<br>スイーツという芸術に。</p>
+        <nav class="site-footer__nav" aria-label="フッターメニュー">
             <a href="index.html">HOME</a>
-            <a href="menu.html">MENU</a>
+            <a href="menu.html" aria-current="page">MENU</a>
             <a href="lesson.html">LESSON</a>
             <a href="about.html">ABOUT</a>
             <a href="farm.html">FARM</a>
             <a href="news.html">NEWS</a>
             <a href="contact.html">CONTACT</a>
-
-        </div>
-
-
-        <p>
-            © Lumière Jelly Crystal Cake Studio
-        </p>
-
+        </nav>
+        <small class="site-footer__copyright">© 2026 Lumière Jelly Crystal Cake Studio</small>
     </footer>
 
 
